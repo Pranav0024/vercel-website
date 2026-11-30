@@ -1,8 +1,8 @@
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
-import { ArrowRight, Layers3, Package, Globe2 } from "lucide-react";
+import { ArrowRight, Layers3, Package, PackageSearch } from "lucide-react";
 
-export const metadata = pageMetadata("About Our Materials & Sourcing Business", "Shop directly with Paniar, a Ludhiana online store for texture tools, stencils and building materials. Discuss product sourcing, bulk requirements and import-export enquiries.", "/about");
+export const metadata = pageMetadata("About Our Materials & Sourcing Business", "Shop directly with Paniar, a Ludhiana online store for texture tools, stencils and building materials. Discuss product sourcing, bulk requirements and product enquiries.", "/about");
 
 export default function AboutPage() {
   return (
@@ -44,10 +44,10 @@ export default function AboutPage() {
             </p>
           </div>
           <div>
-            <Globe2 aria-hidden="true" />
-            <h3>Import &amp; export enquiries</h3>
+            <PackageSearch aria-hidden="true" />
+            <h3>Tools &amp; product enquiries</h3>
             <p className="muted">
-              Start a conversation about sourcing or trade requirements.
+              Start a conversation about tools, stencils or other product requirements.
             </p>
           </div>
         </div>

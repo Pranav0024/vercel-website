@@ -20,8 +20,8 @@ export default function Hero() {
           Shop texture tools, stencils and building materials directly from Paniar, our online store based in Ludhiana.
         </p>
         <div className="hero-actions">
-          <Link href="/shop" className="button button-primary">
-            Shop the catalogue <ArrowUpRight size={18} />
+          <Link href="/shop" className="button button-primary collection-cta">
+            Explore our collection <ArrowUpRight size={22} aria-hidden="true" />
           </Link>
           <Link href="/contact?interest=order" className="button button-glass">
             Ask about an order <ArrowUpRight size={18} />
@@ -38,7 +38,7 @@ export default function Hero() {
         <div className="hero-photo">
           <Image
             src="/images/materials-interior.jpg"
-            alt="Contemporary interior combining textured stone, timber and architectural finishes"
+            alt="Illustrative interior with textured stone, timber and architectural finishes; not a Paniar project"
             fill
             priority
             sizes="(max-width: 760px) 100vw, 50vw"

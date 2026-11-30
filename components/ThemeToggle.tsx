@@ -53,7 +53,7 @@ export default function ThemeToggle() {
           </button>
         ))}
       </div>
-      <span className="theme-hint">System follows your device</span>
+      <span className="theme-hint">System follows your device. Your choice is saved on this device.</span>
     </div>
   );
 }

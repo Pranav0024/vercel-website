@@ -49,6 +49,8 @@ export default function ProductDetails({ product }: { product: PublicProduct }) 
         </fieldset>}
         <a className="button button-primary" href={`https://wa.me/918968310500?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer">Enquire about {variation ? "this variation" : "this product"} ↗</a>
         <p className="muted">Reference: {product.id}. Confirm availability, applicable taxes and delivery charges before ordering.</p>
+        <p className="muted">Some scenes are AI-styled illustrations. Props and pictured finishes are not included unless specified. Use the original photo and confirm the exact item before ordering.</p>
+        <p className="muted"><Link href="/refund-policy">10-day unused returns &amp; refund policy</Link> · <Link href="/terms-and-conditions">Order terms</Link>. WhatsApp opens in a new tab.</p>
       </section>
     </div>
   </main>;

@@ -27,7 +27,7 @@ export default function HomepageProductShowcase({
         <div>
           <p>
             A selection of application tools and products. For something
-            specific, just ask.
+            specific, just ask. Some photos are AI-styled illustrations; original photos are on each product page.
           </p>
           <Link href="/shop" className="text-link">
             View the catalogue <ArrowUpRight size={17} />

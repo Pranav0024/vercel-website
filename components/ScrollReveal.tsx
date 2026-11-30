@@ -15,13 +15,18 @@ export default function ScrollReveal() {
 
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (!("IntersectionObserver" in window)) return;
+    if (!("IntersectionObserver" in window) || !Element.prototype.animate) return;
     const seen = new WeakSet<Element>();
     const pending = new Set<Element>();
+    const animations = new Map<Element, Animation>();
     let frame = 0;
 
-    function reveal(element: Element) {
-      element.classList.remove("scroll-reveal-pending");
+    function reveal(element: Element, immediate = false) {
+      const animation = animations.get(element);
+      if (animation) {
+        if (immediate || motion.matches) { animation.cancel(); animations.delete(element); }
+        else animation.play();
+      }
       pending.delete(element);
       observer.unobserve(element);
     }
@@ -38,14 +43,26 @@ export default function ScrollReveal() {
         seen.add(element);
         // Keep the initial viewport and restored scroll positions fully visible.
         if (element.getBoundingClientRect().top < window.innerHeight) continue;
-        element.classList.add("scroll-reveal", "scroll-reveal-pending");
+        // Web animations do not mutate React-owned class/style attributes while
+        // streamed client boundaries are still hydrating.
+        const animation = element.animate(
+          [{ opacity: 0, translate: "0 18px" }, { opacity: 1, translate: "0 0" }],
+          { duration: 550, easing: "cubic-bezier(.2,.65,.3,1)", fill: "both" },
+        );
+        animation.pause();
+        animation.onfinish = () => { animation.cancel(); animations.delete(element); };
+        animations.set(element, animation);
         pending.add(element);
         observer.observe(element);
       }
     }
 
     function onMotionChange() {
-      if (motion.matches) pending.forEach(reveal);
+      if (motion.matches) {
+        pending.forEach(element => reveal(element, true));
+        animations.forEach(animation => animation.cancel());
+        animations.clear();
+      }
       else scan();
     }
 
@@ -60,8 +77,9 @@ export default function ScrollReveal() {
     // Keyboard navigation must never focus a visually hidden element.
     function onFocus(event: FocusEvent) {
       if (event.target instanceof Element) {
-        const element = event.target.closest(".scroll-reveal-pending");
-        if (element) reveal(element);
+        for (const element of animations.keys()) {
+          if (element.contains(event.target)) reveal(element, true);
+        }
       }
     }
     document.addEventListener("focusin", onFocus);
@@ -69,7 +87,7 @@ export default function ScrollReveal() {
       cancelAnimationFrame(frame);
       changes.disconnect();
       observer.disconnect();
-      pending.forEach(element => element.classList.remove("scroll-reveal-pending"));
+      animations.forEach(animation => animation.cancel());
       motion.removeEventListener("change", onMotionChange);
       document.removeEventListener("focusin", onFocus);
     };

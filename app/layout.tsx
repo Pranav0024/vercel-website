@@ -3,6 +3,7 @@ import { Geist } from "next/font/google";
 import "./globals.css";
 import "./theme.css";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
+import { business } from "@/lib/business";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/floatingwhatsapp";
@@ -37,7 +38,7 @@ export default function RootLayout({
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd({
           "@context": "https://schema.org",
           "@graph": [
-            { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "Paniar", url: SITE_URL, logo: `${SITE_URL}/logo%20v1.png`, description: SITE_DESCRIPTION, email: "paniar888@gmail.com", telephone: "+918968310500", contactPoint: { "@type": "ContactPoint", telephone: "+918968310500", contactType: "sales", email: "paniar888@gmail.com" }, knowsAbout: ["Textures and finishes", "Building materials", "Texture application tools", "Product sourcing"] },
+            { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "Paniar", legalName: `${business.proprietor} trading as ${business.name}`, address: business.address, url: SITE_URL, logo: `${SITE_URL}/logo%20v1.png`, description: SITE_DESCRIPTION, email: business.email, telephone: "+918968310500", contactPoint: { "@type": "ContactPoint", telephone: "+918968310500", contactType: "customer service", email: business.email }, knowsAbout: ["Textures and finishes", "Building materials", "Texture application tools", "Product sourcing"] },
             { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: "Paniar", url: SITE_URL, inLanguage: "en-IN", publisher: { "@id": `${SITE_URL}/#organization` } },
           ],
         }) }} />

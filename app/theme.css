@@ -70,3 +70,10 @@ html[data-theme="dark"] {
   .theme-control { gap:10px; }
   .theme-control > .eyebrow { width:100%; }
 }
+
+/* Opaque text colours keep small labels readable over the light glass surfaces. */
+html:not([data-theme="dark"]) :is(.hero-scroll,.hero-coordinate,.capability-strip > span:first-child,.strip-end,.process-number,.footer-bottom,.catalogue-summary,.catalogue-search,.catalogue-search button,.category-tabs button:not(.active)) { color:#52677f; }
+html:not([data-theme="dark"]) :is(input,textarea)::placeholder { color:#596e86; opacity:1; }
+.product-number { color:#294568; background:#f7faffed; border-radius:20px; padding:3px 6px; }
+html:not([data-theme="dark"]) .trade-art-label { color:#426389; }
+html:not([data-theme="dark"]) :is(.admin-help,.admin-optional,.admin-count,.admin-product-info > p,.admin-product-price span,.admin-footer) { color:#52677f; }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, Menu, X } from "lucide-react";
@@ -8,6 +8,7 @@ import { usePathname } from "next/navigation";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
   const links = [
     { label: "Home", href: "/" },
@@ -16,7 +17,12 @@ export default function Header() {
     { label: "Our story", href: "/about" },
   ];
   return (
-    <header className="site-header">
+    <header className="site-header" onKeyDown={(event) => {
+      if (event.key === "Escape" && open) {
+        setOpen(false);
+        menuButton.current?.focus();
+      }
+    }}>
       <div className="nav-shell glass-panel">
         <Link
           href="/"
@@ -49,6 +55,7 @@ export default function Header() {
         <button
           type="button"
           className="menu-toggle glass-icon"
+          ref={menuButton}
           aria-label={open ? "Close navigation" : "Open navigation"}
           aria-expanded={open}
           aria-controls="mobile-navigation"
@@ -68,6 +75,7 @@ export default function Header() {
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
+              aria-current={pathname === link.href ? "page" : undefined}
             >
               {link.label}
               <ArrowUpRight size={17} />

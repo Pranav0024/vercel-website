@@ -1,19 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { Suspense, useState, type FormEvent } from "react";
+import BusinessDetails from "@/components/BusinessDetails";
+import { Suspense, useEffect, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { ArrowUpRight, Mail, MessageCircle, Phone } from "lucide-react";
 
 function ContactEnquiry() {
   const [notice, setNotice] = useState("");
+  const [ready, setReady] = useState(false);
+  // Without JavaScript the browser must not GET-submit personal text into a URL.
+  useEffect(() => setReady(true), []);
   const params = useSearchParams();
   const interestMap: Record<string, string> = {
     dealer: "Bulk order enquiry",
     order: "Product or order enquiry",
     Textures: "Textures & finishes",
     "Building materials": "Building materials",
-    "Imports & exports": "Import & export",
   };
   const selectedInterest =
     interestMap[params.get("interest") || ""] || "General enquiry";
@@ -24,17 +27,15 @@ function ContactEnquiry() {
     if (!form.reportValidity()) return;
     const data = new FormData(form);
     const name = String(data.get("name") ?? "").trim();
-    const email = String(data.get("email") ?? "").trim();
     const interest = String(data.get("interest") ?? "General enquiry");
     const requirement = String(data.get("requirement") ?? "").trim();
-    if (!name || !requirement) {
-      setNotice("Please enter your name and describe your requirement.");
+    if (!requirement || data.get("consent") !== "on") {
+      setNotice("Please describe your requirement and confirm the privacy consent.");
       return;
     }
     const message = [
       "Hello Paniar, I would like to make an enquiry.",
-      `Name: ${name}`,
-      ...(email ? [`Email: ${email}`] : []),
+      ...(name ? [`Name: ${name}`] : []),
       `Interest: ${interest}`,
       "",
       `Requirement: ${requirement}`,
@@ -64,26 +65,17 @@ function ContactEnquiry() {
           <h2 id="enquiry-title">Make an enquiry</h2>
           <p className="muted" id="form-help">
             Required fields are marked *. This form opens WhatsApp in a new tab;
-            you review and send the message there.
+            your text is shared with WhatsApp when it opens. Paniar receives it only when you press Send there.
           </p>
           <form onSubmit={handleSubmit} aria-describedby="form-help">
             <div className="field">
-              <label htmlFor="enquiry-name">Name *</label>
+              <label htmlFor="enquiry-name">Name (optional)</label>
               <input
                 id="enquiry-name"
                 name="name"
                 type="text"
-                autoComplete="name"
-                required
-              />
-            </div>
-            <div className="field">
-              <label htmlFor="enquiry-email">Email (optional)</label>
-              <input
-                id="enquiry-email"
-                name="email"
-                type="email"
-                autoComplete="email"
+                autoComplete="given-name"
+                maxLength={100}
               />
             </div>
             <div className="field">
@@ -96,7 +88,6 @@ function ContactEnquiry() {
               >
                 <option>Textures &amp; finishes</option>
                 <option>Building materials</option>
-                <option>Import &amp; export</option>
                 <option>Product or order enquiry</option>
                 <option>Bulk order enquiry</option>
                 <option>General enquiry</option>
@@ -109,13 +100,21 @@ function ContactEnquiry() {
                 name="requirement"
                 rows={5}
                 required
-                placeholder="Share the material, finish or trade enquiry, along with any specifications, quantities or timelines."
+                maxLength={1500}
+                aria-describedby="enquiry-privacy"
+                placeholder="Which product and quantity do you need? Please do not include sensitive information."
               />
             </div>
-            <button type="submit" className="button button-primary">
+            <p className="muted form-privacy" id="enquiry-privacy">Please share only what we need to answer. Do not include payment credentials or identity documents. You can also call or email us.</p>
+            <div className="form-consent">
+              <input id="enquiry-consent" type="checkbox" name="consent" required aria-describedby="enquiry-privacy" />
+              <label htmlFor="enquiry-consent">I agree to share this enquiry with WhatsApp/Meta and let Paniar use it to respond, as explained in the <Link href="/privacy-policy">privacy policy</Link>. This is not marketing consent.</label>
+            </div>
+            <button type="submit" className="button button-primary" disabled={!ready}>
               <MessageCircle size={18} aria-hidden="true" /> Continue in
               WhatsApp
             </button>
+            <noscript><p className="muted">This form needs JavaScript to open WhatsApp safely. Please use the phone or email links below instead.</p></noscript>
             <p className="muted" role="status" aria-live="polite">
               {notice}
             </p>
@@ -164,6 +163,7 @@ function ContactEnquiry() {
           </p>
         </aside>
       </div>
+      <div className="glass-panel legal-copy"><BusinessDetails /></div>
     </main>
   );
 }
@@ -173,7 +173,9 @@ export default function ContactPage() {
     <Suspense
       fallback={
         <main id="main-content" className="subpage page-shell">
-          <p>Loading enquiry form…</p>
+          <header className="page-intro"><h1>Contact Paniar</h1><p className="intro-copy">You can contact us by phone or email while the enquiry form loads.</p></header>
+          <noscript><p className="muted">The WhatsApp enquiry form requires JavaScript. Please use the contact details below instead.</p></noscript>
+          <div className="glass-panel legal-copy"><BusinessDetails /></div>
         </main>
       }
     >

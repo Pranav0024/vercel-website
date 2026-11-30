@@ -6,7 +6,7 @@ import { productUrl } from "@/lib/product-details";
 export const dynamic = "force-dynamic";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const products = await readPublicCatalogue();
-  return ["/", "/shop", "/about", "/contact", ...products.map(productUrl)].map(path => ({
+  return ["/", "/shop", "/about", "/contact", "/privacy-policy", "/terms-and-conditions", "/cookie-policy", "/refund-policy", "/accessibility", ...products.map(productUrl)].map(path => ({
     url: `${SITE_URL}${path}`,
   }));
 }

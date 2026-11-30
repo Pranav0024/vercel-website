@@ -40,6 +40,7 @@ function Catalogue({
             requirement.
           </p>
         </div>
+        <p className="catalogue-disclosure">Some images are AI-styled illustrations. Check the original product photo and confirm included items before ordering. <Link href="/refund-policy">Returns &amp; refunds</Link>.</p>
         <div className="catalogue-toolbar glass-panel">
           <div
             className="category-tabs"

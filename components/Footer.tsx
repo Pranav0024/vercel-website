@@ -41,6 +41,14 @@ export default function Footer() {
         </div>
       </div>
       <ThemeToggle />
+      <nav className="policy-links" aria-label="Legal and accessibility">
+        <Link href="/privacy-policy">Privacy policy</Link>
+        <Link href="/terms-and-conditions">Terms &amp; conditions</Link>
+        <Link href="/cookie-policy">Cookie policy</Link>
+        <Link href="/refund-policy">Returns &amp; refunds</Link>
+        <Link href="/accessibility">Accessibility</Link>
+        <Link href="/contact#business-details-title">Business &amp; complaints contact</Link>
+      </nav>
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} Paniar. All rights reserved.</span>
         <span>Textures · Building materials · Tools & stencils</span>

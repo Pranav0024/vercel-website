@@ -23,7 +23,7 @@ const scenes: Record<string, string> = {
 export function productSlides(mainImage: string): ProductSlide[] {
   const scene = scenes[mainImage];
   return [
-    ...(scene ? [{ src: `/images/products/${scene}.webp`, label: "Styled view", generated: true }] : []),
+    ...(scene ? [{ src: `/images/products/${scene}.webp`, label: "AI-styled illustration", generated: true }] : []),
     ...(mainImage ? [{ src: mainImage, label: "Original photo", generated: false }] : []),
   ];
 }

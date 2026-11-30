@@ -49,7 +49,7 @@ export default async function Home() {
             sizes="(max-width: 760px) 100vw, 45vw"
           />
           <span className="image-footnote glass-panel">
-            A considered approach. Down to the detail.
+            Interior inspiration · illustrative photograph
           </span>
         </div>
         <div className="perspective-copy">
